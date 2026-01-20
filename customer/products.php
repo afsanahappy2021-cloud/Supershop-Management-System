@@ -33,6 +33,7 @@ if ($category) {
                     <li><a href="products.php">Products</a></li>
                     <li><a href="cart.php">Cart (<span id="cart-count">0</span>)</a></li>
                     <li><a href="orders.php">My Orders</a></li>
+                    <li><a href="profile.php">Profile</a></li>
                     <li><a href="../logout.php">Logout</a></li>
                 </ul>
             </nav>

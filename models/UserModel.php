@@ -22,7 +22,7 @@ class UserModel {
                 return ['success' => false, 'message' => 'Account is inactive'];
             }
             
-            if (password_verify($password, $user['password'])) {
+            if (md5($password) === $user['password']) {
                 unset($user['password']);
                 return ['success' => true, 'user' => $user];
             }
@@ -42,7 +42,7 @@ class UserModel {
             return ['success' => false, 'message' => 'Username or email already exists'];
         }
         
-        $hashed_password = password_hash($password, PASSWORD_DEFAULT);
+        $hashed_password = md5($password);
         $stmt = $this->db->prepare("INSERT INTO users (username, email, password, full_name, user_type) VALUES (?, ?, ?, ?, 'customer')");
         $stmt->bind_param("ssss", $username, $email, $hashed_password, $full_name);
         
@@ -76,6 +76,46 @@ class UserModel {
         $stmt = $this->db->prepare("DELETE FROM users WHERE id = ?");
         $stmt->bind_param("i", $id);
         return $stmt->execute();
+    }
+    
+    // Profile Management - Minimal Version
+    public function getUserProfile($id) {
+        $stmt = $this->db->prepare("SELECT id, username, email, full_name, user_type, created_at FROM users WHERE id = ?");
+        $stmt->bind_param("i", $id);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        return $result->fetch_assoc();
+    }
+    
+    public function updateProfile($id, $full_name) {
+        $stmt = $this->db->prepare("UPDATE users SET full_name = ? WHERE id = ?");
+        $stmt->bind_param("si", $full_name, $id);
+        
+        if ($stmt->execute()) {
+            return ['success' => true, 'message' => 'Profile updated'];
+        }
+        return ['success' => false, 'message' => 'Update failed'];
+    }
+    
+    public function changePassword($id, $current_password, $new_password) {
+        $stmt = $this->db->prepare("SELECT password FROM users WHERE id = ?");
+        $stmt->bind_param("i", $id);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        $user = $result->fetch_assoc();
+        
+        if (md5($current_password) !== $user['password']) {
+            return ['success' => false, 'message' => 'Current password is incorrect'];
+        }
+        
+        $hashed = md5($new_password);
+        $stmt = $this->db->prepare("UPDATE users SET password = ? WHERE id = ?");
+        $stmt->bind_param("si", $hashed, $id);
+        
+        if ($stmt->execute()) {
+            return ['success' => true, 'message' => 'Password changed'];
+        }
+        return ['success' => false, 'message' => 'Change failed'];
     }
 }
 

@@ -63,7 +63,6 @@ CREATE TABLE IF NOT EXISTS cart (
     UNIQUE KEY unique_cart_item (user_id, product_id)
 );
 
-
 -- Insert sample products
 INSERT INTO products (name, description, price, stock, category) VALUES
 ('Laptop', 'High performance laptop with 16GB RAM', 899.99, 10, 'Electronics'),

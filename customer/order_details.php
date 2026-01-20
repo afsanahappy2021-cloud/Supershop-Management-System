@@ -37,6 +37,7 @@ if (!$order || $order['user_id'] != $_SESSION['user_id']) {
                     <li><a href="products.php">Products</a></li>
                     <li><a href="cart.php">Cart</a></li>
                     <li><a href="orders.php">My Orders</a></li>
+                    <li><a href="profile.php">Profile</a></li>
                     <li><a href="../logout.php">Logout</a></li>
                 </ul>
             </nav>

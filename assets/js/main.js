@@ -308,6 +308,32 @@ function escapeHtml(text) {
     return div.innerHTML;
 }
 
+// Simple validation for profile password change
+function validatePassword() {
+    const current = document.querySelector('input[name="current_password"]');
+    const newPass = document.querySelector('input[name="new_password"]');
+    const confirm = document.querySelector('input[name="confirm_password"]');
+    
+    if (!current || !newPass || !confirm) return true; // Not on profile page
+    
+    if (!current.value || !newPass.value || !confirm.value) {
+        alert('All fields are required');
+        return false;
+    }
+    
+    if (newPass.value.length < 6) {
+        alert('Password must be 6+ characters');
+        return false;
+    }
+    
+    if (newPass.value !== confirm.value) {
+        alert('Passwords do not match');
+        return false;
+    }
+    
+    return true;
+}
+
 // Initialize on page load
 document.addEventListener('DOMContentLoaded', function() {
     updateCartCount();

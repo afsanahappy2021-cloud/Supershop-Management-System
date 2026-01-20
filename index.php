@@ -4,12 +4,10 @@ require_once 'controllers/AuthController.php';
 
 $authController = new AuthController();
 
-// Handle login
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['action'] === 'login') {
     $authController->login();
 }
 
-// Redirect if already logged in (only if user_type is valid)
 if (isLoggedIn()) {
     $userType = $_SESSION['user_type'] ?? '';
     if ($userType === 'manager') {
@@ -19,7 +17,6 @@ if (isLoggedIn()) {
         header('Location: ' . BASE_URL . 'customer/dashboard.php');
         exit;
     } else {
-        // Invalid user type, clear session
         session_destroy();
     }
 }
